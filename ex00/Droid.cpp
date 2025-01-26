@@ -1,91 +1,102 @@
 #include "Droid.hpp"
 
-Droid::Droid()
-    : id(""), energy(50), attack(25), toughness(15),
-      status(new std::string("Standing by"))
+Droid::Droid(const std::string id)
+    : _id(id), _energy(50), _attack(25), _toughness(15),
+      _status(new std::string("Standing by"))
 {
+    std::cout << "Droid '" << id << "' Activated" << std::endl;
 }
 
-Droid::Droid(const std::string &id)
-    : id(id), energy(50), attack(25), toughness(15),
-      status(new std::string("Standing by"))
-{
+Droid::Droid(Droid const &other) : _id(other._id), _energy(other._energy), _attack(other._attack), _toughness(other._toughness) {
+    _status = new std::string(*(other._status));
+    if (other._status) {
+		_status = new std::string(*(other._status));
+	} else {
+		_status = new std::string("Standing by");
+	}
+    std::cout << "Droid '" << _id << "' Activated, Memory Dumped" << std::endl;
 }
-
 
 Droid::~Droid() {
-    std::cout << "Droid '" << id << "' Destroyed" << std::endl;
-    delete status;
+	std::cout << "Droid '" << this->_id << "' Destroyed" << std::endl;
+}
+
+std::string Droid::getId() const {
+	return _id;
+}
+
+size_t Droid::getEnergy() const {
+	return _energy;
 }
 
 
-Droid::Droid(const Droid &other)
-    : id(other.id), energy(other.energy), attack(other.attack),
-      toughness(other.toughness), status(new std::string(*other.status))
-{
+size_t Droid::getToughness() const {
+	return _toughness;
 }
 
-Droid &Droid::operator=(const Droid &other)
-{
-    if (this != &other) {
-        id = other.id;
-        energy = other.energy;
-        attack = other.attack;
-        toughness = other.toughness;
-        delete status;
-        status = new std::string(*other.status);
-    }
-    return *this;
+size_t Droid::getAttack() const {
+	return _attack;
 }
 
-void Droid::setId(const std::string &newId)
-{
-    id = newId;
-}
-
-std::string Droid::getId() const
-{
-    return id;
-}
-
-void Droid::setStatus(std::string *newStatus)
-{
-    delete status;
-    status = newStatus;
-}
-
-std::string *Droid::getStatus() const
-{
-    return status;
-}
-
-size_t Droid::getEnergy() const
-{
-    return energy;
-}
-
-Droid &Droid::operator<<(size_t &durasel)
-{
-    size_t transfer = std::min(durasel, static_cast<size_t>(100 - energy));
-    energy += transfer;
-    durasel -= transfer;
-    return *this;
+std::string *Droid::getStatus() const {
+	return _status;
 }
 
 
-bool Droid::operator==(const Droid &other) const
-{
-    return id == other.id && *status == *other.status;
+void Droid::setId(std::string id) {
+	this->_id = id;
+}
+
+void Droid::setEnergy(size_t energy) {
+	this->_energy = energy;
+}
+
+void Droid::setStatus(std::string* status) {
+	if (this->_status) {
+		delete this->_status;
+	}
+	this->_status = status;
 }
 
 bool Droid::operator!=(const Droid &other) const
 {
-    return !(*this == other);
+    if (*this == other) {
+        return false;
+    } else {
+        return true;
+    }
 }
 
-std::ostream &operator<<(std::ostream &os, const Droid &droid)
+Droid& Droid::operator=(Droid const & droid) {
+	_id = droid._id;
+	_energy = droid._energy;
+	delete _status;
+	_status = new std::string(*(droid._status));
+	return *this;
+}
+
+bool Droid::operator==(const Droid &other) const
 {
-    os << "Droid '" << droid.getStatus() << "', " << *droid.getStatus() << ", "
-       << droid.getEnergy();
-    return os;
+    if (_id == other._id) {
+        if (*_status == *other._status) {
+            return true;
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+
+Droid &Droid::operator<<(size_t uenergy) {
+    if (_energy + uenergy > 100)
+        _energy = 100;
+    else
+        _energy += uenergy;
+    return *this;
+}
+
+std::ostream & operator<<(std::ostream & os, Droid const & droid) {
+	return os << "Droid '" << droid.getId() << "', " << *(droid.getStatus()) << ", " << droid.getEnergy();
 }
