@@ -5,13 +5,11 @@
 ** Droid
 */
 
-#ifndef __DROID_H__
-#define __DROID_H__
+
+#pragma once
 
 #include <string>
 #include <iostream>
-#include <algorithm>
-
 
 
 class Droid {
@@ -44,4 +42,3 @@ public:
 std::ostream & operator<<(std::ostream & os, Droid const & droid);
 
 
-#endif

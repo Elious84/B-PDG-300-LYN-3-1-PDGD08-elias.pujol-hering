@@ -1,3 +1,12 @@
+/*
+** EPITECH PROJECT, 2025
+** B-PDG-300-LYN-3-1-PDGD08-elias.pujol-hering
+** File description:
+** Droid
+*/
+
+
+
 #include "Droid.hpp"
 
 Droid::Droid(const std::string id)
