@@ -1,40 +1,37 @@
-#ifndef DROIDMEMORY_HPP
-#define DROIDMEMORY_HPP
+/*
+** EPITECH PROJECT, 2025
+** B-PDG-300-LYN-3-1-PDGD08-elias.pujol-hering
+** File description:
+** DroidMemory.
+*/
+
+#pragma once
+
 
 #include <iostream>
 #include <cstdlib>
 
 class DroidMemory {
-public:
-    DroidMemory();
-    DroidMemory(const DroidMemory &other);
-    ~DroidMemory();
+	private:
+		size_t _Fingerprint;
+		size_t _Exp;
 
-    size_t getFingerprint() const;
-    size_t getExp() const;
+	public:
+		DroidMemory();
+		~DroidMemory();
 
-    void setFingerprint(size_t fingerprint);
-    void setExp(size_t exp);
-
-    void increaseExp(size_t exp);
-
-    DroidMemory &operator+=(size_t exp);
-    DroidMemory operator+(const DroidMemory &other) const;
-    bool operator==(const DroidMemory &other) const;
-    bool operator!=(const DroidMemory &other) const;
-    bool operator<(const DroidMemory &other) const;
-    bool operator>(const DroidMemory &other) const;
-    bool operator<=(const DroidMemory &other) const;
-    bool operator>=(const DroidMemory &other) const;
-
-    DroidMemory &operator<<(DroidMemory &other);
-    DroidMemory &operator>>(DroidMemory &other);
-
-    friend std::ostream &operator<<(std::ostream &os, const DroidMemory &memory);
-
-private:
-    size_t _fingerprint;
-    size_t _exp;
+		size_t getFingerPrint() const;
+		size_t getExp() const;
+		void setFingerPrint(size_t fingerPrint);
+		void setExp(size_t exp);
+		DroidMemory & operator+(size_t exp) const;
+		DroidMemory & operator<<(DroidMemory const & memory);
+		DroidMemory const & operator>>(DroidMemory & memory) const;
+		DroidMemory & operator+=(size_t exp);
+		DroidMemory & operator+(DroidMemory const & memory) const;
+		DroidMemory & operator+=(DroidMemory const & memory);
+	private:
+		static void fusion(DroidMemory &dest, DroidMemory const &memory1, DroidMemory const &memory2);
 };
 
-#endif
+std::ostream & operator<<(std::ostream & os, DroidMemory const & memory);

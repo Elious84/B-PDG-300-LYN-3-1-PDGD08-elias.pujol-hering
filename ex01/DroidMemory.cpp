@@ -1,69 +1,94 @@
+/*
+** EPITECH PROJECT, 2025
+** B-PDG-300-LYN-3-1-PDGD08-elias.pujol-hering
+** File description:
+** DroidMemory
+*/
+
 #include "DroidMemory.hpp"
 
-
-DroidMemory::DroidMemory() : _fingerprint(rand()), _exp(0) {}
-DroidMemory::DroidMemory(const DroidMemory &other) : _fingerprint(other._fingerprint), _exp(other._exp) {}
-DroidMemory::~DroidMemory() {}
-
-size_t DroidMemory::getFingerprint() const { return _fingerprint; }
-size_t DroidMemory::getExp() const { return _exp; }
-
-void DroidMemory::setFingerprint(size_t fingerprint) { _fingerprint = fingerprint; }
-void DroidMemory::setExp(size_t exp) { _exp = exp; }
-
-void DroidMemory::increaseExp(size_t exp) {
-    _exp += exp;
+DroidMemory::DroidMemory() : _Exp(0)
+{
+    _Fingerprint = random();
 }
 
-DroidMemory &DroidMemory::operator+=(size_t exp) {
-    _exp += exp;
+DroidMemory::~DroidMemory()
+{
+}
+
+size_t DroidMemory::getFingerPrint() const
+{
+    return _Fingerprint;
+}
+
+size_t DroidMemory::getExp() const
+{
+    return _Exp;
+}
+
+void DroidMemory::setFingerPrint(size_t fingerPrint)
+{
+    this->_Fingerprint = fingerPrint;
+}
+
+void DroidMemory::setExp(size_t exp)
+{
+    this->_Exp = exp;
+}
+
+DroidMemory &DroidMemory::operator<<(DroidMemory const &memory)
+{
+    DroidMemory::fusion(*this, *this, memory);
     return *this;
 }
 
-DroidMemory DroidMemory::operator+(const DroidMemory &other) const {
-    DroidMemory result;
-    result._exp = this->_exp + other._exp;
-    result._fingerprint = this->_fingerprint ^ other._fingerprint;
-    return result;
-}
-
-bool DroidMemory::operator==(const DroidMemory &other) const {
-    return _exp == other._exp;
-}
-
-bool DroidMemory::operator!=(const DroidMemory &other) const {
-    return !(*this == other);
-}
-
-bool DroidMemory::operator<(const DroidMemory &other) const {
-    return _exp < other._exp;
-}
-
-bool DroidMemory::operator>(const DroidMemory &other) const {
-    return _exp > other._exp;
-}
-
-bool DroidMemory::operator<=(const DroidMemory &other) const {
-    return _exp <= other._exp;
-}
-
-bool DroidMemory::operator>=(const DroidMemory &other) const {
-    return _exp >= other._exp;
-}
-
-DroidMemory &DroidMemory::operator<<(DroidMemory &other) {
-    _exp += other._exp;
-    _fingerprint ^= other._fingerprint;
+DroidMemory &DroidMemory::operator+=(DroidMemory const &memory)
+{
+    DroidMemory::fusion(*this, *this, memory);
     return *this;
 }
 
-DroidMemory &DroidMemory::operator>>(DroidMemory &other) {
-    other._exp += _exp;
-    other._fingerprint ^= _fingerprint;
+DroidMemory &DroidMemory::operator+=(size_t exp)
+{
+    DroidMemory temp;
+    temp._Exp = exp;
+    temp._Fingerprint = exp;
+    DroidMemory::fusion(*this, *this, temp);
     return *this;
 }
 
-std::ostream &operator<<(std::ostream &os, const DroidMemory &memory) {
-    os << "DroidMemory '" << memory._fingerprint << "', " << memory._exp;
-    return os;
+DroidMemory const &DroidMemory::operator>>(DroidMemory &memory) const
+{
+    DroidMemory::fusion(memory, *this, memory);
+    return *this;
+}
+
+DroidMemory &DroidMemory::operator+(size_t exp) const
+{
+    DroidMemory temp;
+    temp._Exp = exp;
+    temp._Fingerprint = exp;
+    DroidMemory *tmp = new DroidMemory();
+    DroidMemory::fusion(*tmp, *this, temp);
+    return *tmp;
+}
+
+DroidMemory &DroidMemory::operator+(DroidMemory const &memory) const
+{
+    DroidMemory *tmp = new DroidMemory();
+    DroidMemory::fusion(*tmp, *this, memory);
+    return *tmp;
+}
+
+void DroidMemory::fusion(DroidMemory &dest, DroidMemory const &memory_1,
+    DroidMemory const &memory_2)
+{
+    dest._Exp = memory_1._Exp + memory_2._Exp;
+    dest._Fingerprint = memory_1._Fingerprint ^ memory_2._Fingerprint;
+}
+
+std::ostream &operator<<(std::ostream &os, DroidMemory const &memory)
+{
+    return os << "Droid Memory '" << memory.getFingerPrint() << "', "
+              << memory.getExp();
 }
