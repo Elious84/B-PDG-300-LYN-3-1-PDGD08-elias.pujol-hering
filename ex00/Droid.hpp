@@ -30,8 +30,8 @@ public:
 	size_t getAttack() const;
 	size_t getToughness() const;
 	std::string *getStatus() const;
-	Droid& operator=(Droid const & other);
-    Droid & operator<<(size_t uenergy);
+	Droid& operator=(Droid & other);
+    Droid & operator<<(size_t &uenergy);
     bool operator==(Droid const & other) const;
 	bool operator!=(Droid const & other) const;
 	void setId(std::string id);

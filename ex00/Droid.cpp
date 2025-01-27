@@ -57,7 +57,11 @@ void Droid::setId(std::string id) {
 }
 
 void Droid::setEnergy(size_t energy) {
-	this->_energy = energy;
+    if (energy > 100) {
+        this->_energy = 100;
+    } else {
+        this->_energy = energy;
+    }
 }
 
 void Droid::setStatus(std::string* status) {
@@ -76,7 +80,7 @@ bool Droid::operator!=(const Droid &other) const
     }
 }
 
-Droid& Droid::operator=(Droid const & droid) {
+Droid& Droid::operator=(Droid  & droid) {
 	_id = droid._id;
 	_energy = droid._energy;
 	delete _status;
@@ -98,11 +102,16 @@ bool Droid::operator==(const Droid &other) const
 }
 
 
-Droid &Droid::operator<<(size_t uenergy) {
-    if (_energy + uenergy > 100)
-        _energy = 100;
-    else
-        _energy += uenergy;
+Droid &Droid::operator<<(size_t &uenergy)
+{
+    size_t temp = 100 - this->_energy;
+    if (uenergy > temp) {
+        uenergy = uenergy - temp;
+        this->_energy = 100;
+    } else {
+        this->_energy += uenergy;
+        uenergy = 0;
+    }
     return *this;
 }
 
