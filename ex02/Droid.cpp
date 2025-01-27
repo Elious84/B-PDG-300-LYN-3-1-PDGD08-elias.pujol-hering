@@ -98,15 +98,12 @@ Droid& Droid::operator=(Droid const & droid) {
 
 bool Droid::operator==(const Droid &other) const
 {
-    if (_id == other._id) {
-        if (*_status == *other._status) {
-            return true;
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
+	if (*_status == *other._status || other._id == _id) {
+		return true;
+	} else {
+		return false;
+	}
+
 }
 
 
