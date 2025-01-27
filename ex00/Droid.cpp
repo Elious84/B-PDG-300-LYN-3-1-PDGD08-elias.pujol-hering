@@ -80,7 +80,7 @@ bool Droid::operator!=(const Droid &other) const
     }
 }
 
-Droid& Droid::operator=(Droid  & droid) {
+Droid& Droid::operator=(const Droid  & droid) {
 	_id = droid._id;
 	_energy = droid._energy;
 	delete _status;

@@ -21,22 +21,22 @@ private:
 	std::string *_status;
 
 public:
-	Droid(std::string id = "");
-    Droid(const Droid &other);
-    ~Droid();
-
-	std::string getId() const;
-	size_t getEnergy() const;
-	size_t getAttack() const;
-	size_t getToughness() const;
-	std::string *getStatus() const;
-	Droid& operator=(Droid & other);
-    Droid & operator<<(size_t &uenergy);
-    bool operator==(Droid const & other) const;
-	bool operator!=(Droid const & other) const;
-	void setId(std::string id);
-	void setEnergy(size_t energy);
-	void setStatus(std::string *status);
+        Droid(std::string Id = "");
+        Droid(const Droid &droid);
+        ~Droid();
+        std::string getId() const;
+        void setId(std::string Id);
+        size_t getEnergy() const;
+        void setEnergy(size_t energy);
+        size_t getAttack() const;
+        size_t getToughness() const;
+        std::string *getStatus() const;
+        void setStatus(std::string *status);
+        bool operator== (const Droid &other) const;
+        bool operator!= (const Droid &other) const;
+        Droid &operator= (const Droid &other);
+        Droid &operator<< (Droid &other);
+        Droid &operator<< (size_t &other);
 };
 
 std::ostream & operator<<(std::ostream & os, Droid const & droid);
