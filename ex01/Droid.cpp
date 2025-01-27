@@ -110,14 +110,18 @@ bool Droid::operator==(const Droid &other) const
 }
 
 
-Droid &Droid::operator<<(size_t uenergy) {
-    if (_energy + uenergy > 100)
-        _energy = 100;
-    else
-        _energy += uenergy;
+Droid &Droid::operator<<(size_t &uenergy)
+{
+    size_t temp = 100 - this->_energy;
+    if (uenergy > temp) {
+        uenergy = uenergy - temp;
+        this->_energy = 100;
+    } else {
+        this->_energy += uenergy;
+        uenergy = 0;
+    }
     return *this;
 }
-
 std::ostream & operator<<(std::ostream & os, Droid const & droid) {
 	return os << "Droid '" << droid.getId() << "', " << *(droid.getStatus()) << ", " << droid.getEnergy();
 }

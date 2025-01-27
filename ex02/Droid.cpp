@@ -132,11 +132,16 @@ bool Droid::operator()(std::string const * task, size_t exp) {
 	}
 }
 
-Droid &Droid::operator<<(size_t uenergy) {
-    if (_energy + uenergy > 100)
-        _energy = 100;
-    else
-        _energy += uenergy;
+Droid &Droid::operator<<(size_t &uenergy)
+{
+    size_t temp = 100 - this->_energy;
+    if (uenergy > temp) {
+        uenergy = uenergy - temp;
+        this->_energy = 100;
+    } else {
+        this->_energy += uenergy;
+        uenergy = 0;
+    }
     return *this;
 }
 
